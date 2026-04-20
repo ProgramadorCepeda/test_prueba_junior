@@ -2,25 +2,29 @@ package com.prueba.service;
 
 public class CarritoService {
 
-    // MÉTODO 1 (básico)
+    // MÉTODO 1 Cambiado para los tests
     public double calcularTotal(double precio, int cantidad) {
-        double total = 0;
-
-        if (cantidad > 0) {
-            total = precio * cantidad;
+        // 1. Validaciones
+        if (cantidad == 0) {
+            throw new IllegalArgumentException("La cantidad no puede ser cero");
+        }
+        if (precio < 0) {
+            throw new IllegalArgumentException("El precio no puede ser negativo");
         }
 
-        return total;
+
+        return precio * cantidad;
     }
 
-    // MÉTODO 2 (más complejo)
+    // MÉTODO 2
     public double calcularTotalConDescuento(double precio, int cantidad, double descuento) {
-        double total = precio * cantidad;
-
-        if (descuento > 0) {
-            total = total - (total * descuento);
+        // 1. Validaciones
+        if (descuento < 0) {
+            throw new IllegalArgumentException("El descuento no puede ser negativo");
         }
 
-        return total;
+        // 2. Lógica
+        double total = precio * cantidad;
+        return total - (total * descuento);
     }
 }
